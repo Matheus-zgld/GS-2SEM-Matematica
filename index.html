@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GS-Matematica</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+
+<body class="bg-black text-gray-200 font-sans">
+    <custom-navbar></custom-navbar>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4 text-indigo-700">GS-Matematica (Curva de Aprendizado)</h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                Matheus Henrique Ferreira Camargo da Silva - RM566232<br><br>Visualize e compare modelos de aprendizagem matemática com gráficos interativos e cálculos detalhados.
+            </p>
+        </section>
+        <!-- Input Panel -->
+        <section class="bg-gray-900 rounded-xl shadow-lg p-6 mb-8 border border-purple-500/20">
+            <h2 class="text-2xl font-semibold mb-6 text-indigo-700">Parâmetros de Entrada</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Study Time Slider -->
+                <div>
+                    <label for="studyTime" class="block text-lg font-medium mb-2">Tempo de Estudo (horas)</label>
+                    <input type="range" id="studyTime" min="0" max="60" value="10"
+                        class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-sm text-gray-500 mt-1">
+                        <span>0h</span>
+                        <span id="studyTimeValue">10h</span>
+                        <span>60h</span>
+                    </div>
+                </div>
+
+                <!-- Model Selection -->
+                <div>
+                    <label class="block text-lg font-medium mb-2">Modelos de Aprendizagem</label>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <input type="radio" id="exponential" name="model" value="exponential" checked
+                                class="h-4 w-4 text-indigo-600 focus:ring-indigo-500">
+                            <label for="exponential" class="ml-2 block text-gray-200">Modelo Exponencial</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="logistic" name="model" value="logistic"
+                                class="h-4 w-4 text-red-600 focus:ring-red-500">
+                            <label for="logistic" class="ml-2 block text-gray-200">Modelo Logístico</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="compare" name="model" value="compare"
+                                class="h-4 w-4 text-purple-600 focus:ring-purple-500">
+                            <label for="compare" class="ml-2 block text-gray-200">Comparar Ambos</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-4 mt-6">
+                <button id="calculateBtn"
+                    class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                    Calcular
+                </button>
+                <button id="resetBtn"
+                    class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    Reiniciar
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="bg-gray-900 rounded-xl shadow-lg p-6 mb-8 border border-purple-500/20">
+            <h2 class="text-2xl font-semibold mb-6 text-indigo-700">Resultados Detalhados</h2>
+            <div id="resultsContainer" class="space-y-4">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <h3 class="font-medium text-indigo-700">Ponto de Máximo Aprendizado</h3>
+                        <p id="maxLearningPoint" class="text-gray-200">-</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <h3 class="font-medium text-indigo-700">Taxa Máxima de Aprendizado</h3>
+                        <p id="maxLearningRate" class="text-gray-200">-</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <h3 class="font-medium text-indigo-700">Eficiência de Aprendizado</h3>
+                        <p id="learningEfficiency" class="text-gray-200">-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="mb-12 w-full">
+            <h2 class="text-2xl font-semibold mb-6 text-indigo-700">Visualização</h2>
+            <!-- Chart 1: Learning Curves -->
+            <div class="bg-gray-900 p-6 rounded-xl shadow-lg mb-8 w-full border border-purple-500/20">
+                <h3 class="text-xl font-medium mb-4">Curvas de Aprendizado</h3>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="learningCurveChart"></canvas>
+                </div>
+            </div>
+            <!-- Chart 2: Learning Speed -->
+            <div class="bg-gray-900 p-6 rounded-xl shadow-lg mb-8 w-full border border-purple-500/20">
+                <h3 class="text-xl font-medium mb-4">Velocidade de Aprendizado (Primeira Derivada)</h3>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="speedChart"></canvas>
+                </div>
+            </div>
+            <!-- Chart 3: Learning Acceleration -->
+            <div class="bg-gray-900 p-6 rounded-xl shadow-lg w-full border border-purple-500/20">
+                <h3 class="text-xl font-medium mb-4">Aceleração da Aprendizagem (Segunda Derivada)</h3>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="accelerationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="bg-gray-900 rounded-xl shadow-lg p-6 mb-8 border border-purple-500/20">
+            <h2 class="text-2xl font-semibold mb-6 text-indigo-700">Perguntas Frequentes</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-medium text-lg">O que é uma curva de aprendizagem?</h3>
+                    <p class="text-gray-300">Uma curva de aprendizagem é uma representação gráfica que mostra como a
+                        proficiência em uma habilidade melhora com a prática ao longo do tempo.</p>
+                </div>
+                <div>
+                    <h3 class="font-medium text-lg">Qual a diferença entre os modelos?</h3>
+                    <p class="text-gray-300">O modelo exponencial mostra crescimento contínuo, enquanto o logístico
+                        inclui um platô de aprendizado máximo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
